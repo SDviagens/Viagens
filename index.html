@@ -1407,25 +1407,35 @@
 
         // --- Lógica de exemplos de benefícios de milhas ---
         const benefitsData = {
-            '10k': [
-                "2 passagens de econômica para a América do Sul.",
-                "2 passagens para qualquer lugar do Brasil.",
-                "3 a 5 noites em hotéis 4 ou 5 estrelas no Brasil."
-            ],
-            '30k': [
-                "2 passagens de executiva para a América do Sul.",
-                "2 passagens de executiva para a Europa ou EUA.",
-                "3 a 5 noites em hotéis de luxo 5 estrelas em destinos internacionais."
-            ],
-            '50k': [
-                "2 passagens de primeira classe para a Europa ou EUA.",
-                "Passagem de executiva ilimitada para a América do Sul.",
-                "Até 7 noites em resorts de luxo exclusivos."
-            ]
+            '10k': {
+                benefits: [
+                    "2 passagens de econômica para a América do Sul.",
+                    "2 passagens para qualquer lugar do Brasil.",
+                    "3 a 5 noites em hotéis 4 ou 5 estrelas no Brasil."
+                ],
+                imageUrl: 'https://res.cloudinary.com/dxphpupax/image/upload/q_auto:best/pexels-bertellifotografia-2868242_iu64es'
+            },
+            '30k': {
+                benefits: [
+                    "2 passagens de executiva para a América do Sul.",
+                    "2 passagens de executiva para a Europa ou EUA.",
+                    "3 a 5 noites em hotéis de luxo 5 estrelas em destinos internacionais."
+                ],
+                imageUrl: 'https://res.cloudinary.com/dxphpupax/image/upload/q_auto:best/pexels-hammyx-941416_lecniz'
+            },
+            '50k': {
+                benefits: [
+                    "2 passagens de primeira classe para a Europa ou EUA.",
+                    "Passagem de executiva ilimitada para a América do Sul.",
+                    "Até 7 noites em resorts de luxo exclusivos."
+                ],
+                imageUrl: 'https://res.cloudinary.com/dxphpupax/image/upload/q_auto:best/pexels-asadphoto-1320684_gi7jks'
+            }
         };
 
         function updateBenefits(gasto) {
             const benefitsList = document.getElementById('benefits-list');
+            const milesImage = document.getElementById('miles-image');
             const buttons = document.querySelectorAll('.select-miles-btn');
 
             // Atualiza o estado visual dos botões
@@ -1440,10 +1450,15 @@
             // Limpa a lista de benefícios atual
             benefitsList.innerHTML = '';
             
-            // Injeta os novos benefícios
-            const benefits = benefitsData[gasto];
-            if (benefits) {
-                benefits.forEach(benefit => {
+            // Obtém os dados do gasto selecionado
+            const data = benefitsData[gasto];
+            if (data) {
+                // Atualiza a imagem
+                milesImage.src = data.imageUrl;
+                milesImage.alt = `Imagem para gasto de ${gasto}`;
+
+                // Injeta os novos benefícios
+                data.benefits.forEach(benefit => {
                     const listItem = document.createElement('li');
                     listItem.className = 'benefits-list-item text-[#b3b3b3]';
                     listItem.innerHTML = `<span class="benefits-list-icon">✅</span>${benefit}`;
@@ -1467,7 +1482,6 @@
             startAutoSlide();
             updateBenefits('10k'); // Exibe os benefícios de 10k por padrão
         });
-
     </script>
 </body>
 </html>
